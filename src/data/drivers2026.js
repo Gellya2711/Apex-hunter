@@ -19,6 +19,8 @@ const DRIVER_PHOTOS_2026 = {
   OCO: '/drivers/ocon.jpg',
   BOT: '/drivers/bottas.jpg',
   PER: '/drivers/peres.jpg',
+  LIN: '/drivers/linbland.jpg',
+  LAW: '/drivers/lawson.jpg',
   
 };
 
