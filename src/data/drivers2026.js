@@ -1,3 +1,27 @@
+const DRIVER_PHOTOS_2026 = {
+  ANT: '/drivers/antonelli.jpg',
+  RUS: '/drivers/russel.jpg',
+  NOR: '/drivers/norris.jpg',
+  PIA: '/drivers/piastri.jpg',
+  LEC: '/drivers/leclerc.jpg',
+  HAM: '/drivers/hamilton.jpg',
+  VER: '/drivers/verstappen.jpg',
+  HAD: '/drivers/hadjar.jpg',
+  GAS: '/drivers/gasly.jpg',
+  COL: '/drivers/colapinto.jpg',
+  ALO: '/drivers/alonso.jpg',
+  STR: '/drivers/stroll.jpg',
+  ALB: '/drivers/albon.jpg',
+  SAI: '/drivers/sainz.jpg',
+  BOR: '/drivers/bortoleto.jpg',
+  HUL: '/drivers/hulkenberg.jpg',
+  BEA: '/drivers/bearman.jpg',
+  OCO: '/drivers/ocon.jpg',
+  BOT: '/drivers/bottas.jpg',
+  PER: '/drivers/peres.jpg',
+  
+};
+
 export const DRIVERS_2026 = [
   { id: 'ANT', code: 'ANT', name: 'Kimi Antonelli', number: 12, team: 'Mercedes', flag: '🇮🇹', color: '#00D2BE', points: 204 },
   { id: 'RUS', code: 'RUS', name: 'George Russell', number: 63, team: 'Mercedes', flag: '🇬🇧', color: '#00D2BE', points: 192 },
@@ -21,4 +45,7 @@ export const DRIVERS_2026 = [
   { id: 'BEA', code: 'BEA', name: 'Oliver Bearman', number: 87, team: 'Haas', flag: '🇬🇧', color: '#B6BABD', points: 21 },
   { id: 'PER', code: 'PER', name: 'Sergio Perez', number: 11, team: 'Cadillac', flag: '🇲🇽', color: '#C0C0C0', points: 15 },
   { id: 'BOT', code: 'BOT', name: 'Valtteri Bottas', number: 77, team: 'Cadillac', flag: '🇫🇮', color: '#C0C0C0', points: 12 },
-];
+].map((driver) => ({
+  ...driver,
+  photo: DRIVER_PHOTOS_2026[driver.id] || '',
+}));
