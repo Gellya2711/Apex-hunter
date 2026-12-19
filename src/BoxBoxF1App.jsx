@@ -14,6 +14,8 @@ import {
   Layers,
   ArrowLeftRight,
 } from 'lucide-react';
+import { DRIVERS_2026 } from './data/drivers2026';
+import DriverAvatar from './components/DriverAvatar';
 
 /**
  * Ошибка-граница для безопасного рендера предпросмотра
