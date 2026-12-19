@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export default function DriverAvatar({ driver, size = 84, className = '' }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -6,15 +6,21 @@ export default function DriverAvatar({ driver, size = 84, className = '' }) {
   const color = driver?.color || '#22d3ee';
   const code = driver?.code || 'F1';
   const number = driver?.number ?? '';
+  const photoSrc = driver?.photo || '';
+  const gradId = `carGrad-${driver?.id || code}-${size}`;
 
-  if (driver?.photo && !imgFailed) {
+  useEffect(() => {
+    setImgFailed(false);
+  }, [photoSrc, driver?.id]);
+
+  if (photoSrc && !imgFailed) {
     return (
       <img
-        src={driver.photo}
-        alt={driver.name || code}
+        src={photoSrc}
+        alt={driver?.name || code}
         onError={() => setImgFailed(true)}
-        style={{ width: size, height: size }}
-        className={`rounded-2xl object-cover border border-white/15 bg-slate-900 shrink-0 ${className}`}
+        style={{ width: size, height: size, borderColor: `${color}88` }}
+        className={`rounded-2xl object-cover object-top border shrink-0 ${className}`}
       />
     );
   }
@@ -34,18 +40,30 @@ export default function DriverAvatar({ driver, size = 84, className = '' }) {
         <span>#{number}</span>
       </div>
 
-      <svg viewBox="0 0 120 70" className="w-full h-11 opacity-95">
+      <svg viewBox="0 0 120 70" className="w-full h-11 drop-shadow-[0_4px_10px_rgba(0,0,0,0.45)]">
+        <defs>
+          <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity="1" />
+            <stop offset="100%" stopColor={color} stopOpacity="0.45" />
+          </linearGradient>
+        </defs>
         <path
-          d="M16 54 C24 28, 52 18, 86 22 C102 24, 110 34, 108 46 L94 52 L24 56 Z"
-          fill={color}
-          fillOpacity="0.88"
+          d="M14 48 L22 34 L34 34 L42 24 L78 22 C96 23, 108 32, 110 46 L96 52 L22 54 Z"
+          fill={`url(#${gradId})`}
+          stroke="rgba(255,255,255,0.35)"
+          strokeWidth="1.2"
         />
+        <path d="M54 27 C68 25, 82 28, 92 35 L64 38 Z" fill="#090d16" />
         <path
-          d="M54 27 C69 25, 84 28, 95 35 L66 38 Z"
-          fill="#090d16"
+          d="M24 44 L102 42"
+          stroke="rgba(255,255,255,0.55)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
         />
-        <circle cx="32" cy="56" r="10" fill="#0f172a" stroke="#e2e8f0" strokeWidth="2.5" />
-        <circle cx="88" cy="54" r="10" fill="#0f172a" stroke="#e2e8f0" strokeWidth="2.5" />
+        <circle cx="33" cy="54" r="10" fill="#090d16" stroke="#f8fafc" strokeWidth="2.4" />
+        <circle cx="33" cy="54" r="4" fill={color} />
+        <circle cx="89" cy="52" r="10" fill="#090d16" stroke="#f8fafc" strokeWidth="2.4" />
+        <circle cx="89" cy="52" r="4" fill={color} />
       </svg>
 
       <div className="text-center text-xs font-black tracking-widest text-white">
