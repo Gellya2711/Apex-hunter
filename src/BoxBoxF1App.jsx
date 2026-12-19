@@ -827,7 +827,6 @@ const [favTeamId, setFavTeamId] = useState(() => {
   }
 });
   const favoriteSlides = useMemo(() => {
-  const favoriteSlides = useMemo(() => {
     const pickedDrivers = (favDriverIds || [])
       .map((id) => DRIVERS.find((d) => d.id === id))
       .filter(Boolean);
@@ -936,7 +935,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                     if (slide.kind === 'driver') {
                       const d = slide.item;
                       const teamId = getDriverTeamId(d);
-                      const accent = TEAM_COLORS[teamId] || '#10b981';
+                      const accent = TEAM_COLORS[getDriverTeamId(d)] || '#10b981';
                       const rank =
                         driverStandings.findIndex((x) => x.id === d.id) + 1;
                       return (
@@ -1529,7 +1528,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                             {widgetTopMode === 'drivers' ? (
                               <DriverPortraitVisual
                                 driver={row}
-                                accent={TEAM_COLORS[row.teamId] || '#10b981'}
+                                accent={TEAM_COLORS[getDriverTeamId(d)] || '#10b981'}
                                 compact
                               />
                             ) : (
