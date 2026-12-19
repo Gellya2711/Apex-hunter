@@ -1934,9 +1934,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
             </div>
           </div>
         )}
-      </div>
-    </PreviewErrorBoundary>
-    
+        
         {favPickerOpen && (
   <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div className="w-full max-w-md rounded-3xl bg-zinc-950 border border-white/15 p-4 space-y-4 max-h-[85vh] overflow-y-auto">
@@ -2024,5 +2022,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
     </div>
   </div>
 )}
+      </div>
+    </PreviewErrorBoundary>
   );
 }
