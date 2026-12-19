@@ -797,7 +797,22 @@ export default function App() {
         .sort((a, b) => b.points - a.points),
     []
   );
-
+const [favPickerOpen, setFavPickerOpen] = useState(false);
+const [favDriverIds, setFavDriverIds] = useState(() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('apex_fav_drivers') || 'null');
+    return Array.isArray(saved) && saved.length ? saved : DRIVERS_2026.slice(0, 2).map((d) => d.id);
+  } catch {
+    return DRIVERS_2026.slice(0, 2).map((d) => d.id);
+  }
+});
+const [favTeamId, setFavTeamId] = useState(() => {
+  try {
+    return localStorage.getItem('apex_fav_team') || TEAMS[0]?.id || 'mercedes';
+  } catch {
+    return TEAMS[0]?.id || 'mercedes';
+  }
+});
   const favoriteSlides = useMemo(() => {
     const favDrivers = [
       DRIVERS.find((d) => d.id === 'ant') || DRIVERS[0],
@@ -1923,3 +1938,90 @@ export default function App() {
     </PreviewErrorBoundary>
   );
 }
+        {favPickerOpen && (
+  <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div className="w-full max-w-md rounded-3xl bg-zinc-950 border border-white/15 p-4 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div className="flex items-center justify-between">
+        <h3 className="text-sm font-black uppercase tracking-wider text-white">
+          Избранное: пилоты и команда
+        </h3>
+        <button
+          type="button"
+          onClick={() => setFavPickerOpen(false)}
+          className="p-1.5 rounded-full bg-white/10 text-white"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      <div className="space-y-2">
+        <div className="text-xs text-zinc-400">Пилоты (выбери до 2–3):</div>
+        <div className="grid grid-cols-2 gap-2">
+          {DRIVERS_2026.map((d) => {
+            const active = favDriverIds.includes(d.id);
+            return (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => {
+                  setFavDriverIds((prev) => {
+                    const next = prev.includes(d.id)
+                      ? prev.filter((x) => x !== d.id)
+                      : [...prev.slice(-1), d.id];
+                    localStorage.setItem('apex_fav_drivers', JSON.stringify(next));
+                    return next;
+                  });
+                }}
+                className={`flex items-center gap-2 p-2 rounded-2xl border text-left text-xs ${
+                  active
+                    ? 'border-emerald-400/70 bg-emerald-500/15 text-white'
+                    : 'border-white/10 bg-white/5 text-zinc-300'
+                }`}
+              >
+                <DriverAvatar driver={d} size={32} />
+                <div className="min-w-0">
+                  <div className="font-bold truncate">{d.code || d.name}</div>
+                  <div className="text-[10px] text-zinc-400 truncate">#{d.number}</div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <div className="text-xs text-zinc-400">Любимая команда:</div>
+        <div className="grid grid-cols-2 gap-2">
+          {TEAMS.map((t) => {
+            const active = favTeamId === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setFavTeamId(t.id);
+                  localStorage.setItem('apex_fav_team', t.id);
+                }}
+                className={`p-2.5 rounded-2xl border text-left text-xs font-bold ${
+                  active
+                    ? 'border-emerald-400/70 bg-emerald-500/15 text-white'
+                    : 'border-white/10 bg-white/5 text-zinc-300'
+                }`}
+              >
+                {t.name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setFavPickerOpen(false)}
+        className="w-full py-2.5 rounded-2xl bg-white text-black font-black text-xs uppercase tracking-wider"
+      >
+        Готово
+      </button>
+    </div>
+  </div>
+)}
