@@ -893,11 +893,22 @@ const [favTeamId, setFavTeamId] = useState(() => {
           {activeTab === 'home' && (
             <div className="space-y-5">
               <section className="space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <h2 className="text-xs font-black uppercase tracking-wider text-zinc-400">
                     Избранное · Свайп
                   </h2>
-                  <span className="text-[10px] text-zinc-500">2 пилота + 1 команда</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] text-zinc-500">
+                      {favDriverIds.length} {favDriverIds.length === 1 ? 'пилот' : 'пилота'} + {favTeamId ? 1 : 0} команда
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setFavPickerOpen(true)}
+                      className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/10"
+                    >
+                      Выбрать
+                    </button>
+                  </div>
                 </div>
                 <div
                   ref={carouselRef}
