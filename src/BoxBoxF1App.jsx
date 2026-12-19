@@ -485,7 +485,20 @@ const MATRIX_POSITIONS = {
   law: [11, 12, 11, 11, 11, 12],
   lin: [13, 14, 15, 13, 14, 15],
 };
+const SEASON_POINTS_BY_ID = Object.fromEntries(
+  Object.entries(SEASON_POINTS).map(([k, v]) => [k.toUpperCase(), v])
+);
 
+const MATRIX_POSITIONS_BY_ID = Object.fromEntries(
+  Object.entries(MATRIX_POSITIONS).map(([k, v]) => [k.toUpperCase(), v])
+);
+
+const getDriverTeamId = (driver) =>
+  driver?.teamId ||
+  TEAMS.find((t) => t.name.toLowerCase() === String(driver?.team || '').toLowerCase())?.id ||
+  'mercedes';
+
+const getDriverTeamName = (driver) => driver?.teamName || driver?.team || 'F1 Team';
 const BINGO_ITEMS = [
   'Safety Car до 10 круга',
   'Пит-стоп < 2.1с',
@@ -754,10 +767,10 @@ export default function App() {
   const [driverModalScope, setDriverModalScope] = useState('season');
   const [selectedTeamId, setSelectedTeamId] = useState(null);
   const [teamModalScope, setTeamModalScope] = useState('season');
-  const [compareA, setCompareA] = useState('ant');
-  const [compareB, setCompareB] = useState('nor');
-  const [pickemWinner, setPickemWinner] = useState('ant');
-  const [pickemPole, setPickemPole] = useState('rus');
+  const [compareA, setCompareA] = useState('ANT');
+  const [compareB, setCompareB] = useState('NOR');
+  const [pickemWinner, setPickemWinner] = useState('ANT');
+  const [pickemPole, setPickemPole] = useState('RUS');
   const [bingoChecked, setBingoChecked] = useState([0, 2]);
   const [activeWidgetIdx, setActiveWidgetIdx] = useState(0);
   const [widgetTopMode, setWidgetTopMode] = useState('drivers');
@@ -785,7 +798,7 @@ export default function App() {
   const driverStandings = useMemo(
     () =>
       [...DRIVERS]
-        .map((d) => ({ ...d, points: SEASON_POINTS[d.id] || 0 }))
+        .map((d) => ({ ...d, points: SEASON_POINTS_BY_ID[d.id] ?? d.points ?? 0 }))
         .sort((a, b) => b.points - a.points),
     []
   );
@@ -814,17 +827,22 @@ const [favTeamId, setFavTeamId] = useState(() => {
   }
 });
   const favoriteSlides = useMemo(() => {
-    const favDrivers = [
-      DRIVERS.find((d) => d.id === 'ant') || DRIVERS[0],
-      DRIVERS.find((d) => d.id === 'nor') || DRIVERS[1],
-    ];
-    const favTeam = TEAMS[0];
+  const favoriteSlides = useMemo(() => {
+    const pickedDrivers = (favDriverIds || [])
+      .map((id) => DRIVERS.find((d) => d.id === id))
+      .filter(Boolean);
+
+    const fallbackDrivers = pickedDrivers.length
+      ? pickedDrivers
+      : DRIVERS.slice(0, 2);
+
+    const favTeam = TEAMS.find((t) => t.id === favTeamId) || TEAMS[0];
+
     return [
-      { kind: 'driver', item: favDrivers[0] },
-      { kind: 'driver', item: favDrivers[1] },
-      { kind: 'team', item: favTeam },
+      ...fallbackDrivers.map((item) => ({ kind: 'driver', item })),
+      ...(favTeam ? [{ kind: 'team', item: favTeam }] : []),
     ];
-  }, []);
+  }, [favDriverIds, favTeamId]);
 
   const selectedTrack = useMemo(
     () => TRACKS.find((t) => t.round === selectedTrackRound) || null,
@@ -917,7 +935,8 @@ const [favTeamId, setFavTeamId] = useState(() => {
                   {favoriteSlides.map((slide) => {
                     if (slide.kind === 'driver') {
                       const d = slide.item;
-                      const accent = TEAM_COLORS[d.teamId] || '#10b981';
+                      const teamId = getDriverTeamId(d);
+                      const accent = TEAM_COLORS[teamId] || '#10b981';
                       const rank =
                         driverStandings.findIndex((x) => x.id === d.id) + 1;
                       return (
@@ -935,11 +954,11 @@ const [favTeamId, setFavTeamId] = useState(() => {
                         >
                           <div className="space-y-1.5 min-w-0">
                             <div className="text-[10px] font-black uppercase tracking-wider text-white/80">
-                              P{rank} · {d.teamName}
+                              P{rank} · {getDriverTeamName(d)}
                             </div>
                             <div className="text-xl font-black truncate">{d.name}</div>
                             <div className="text-xs text-white/75">
-                              {d.flag} #{d.number} · {SEASON_POINTS[d.id] || 0} ПТС
+                              {d.flag} #{d.number} · {SEASON_POINTS_BY_ID[d.id] ?? d.points ?? 0} ПТС
                             </div>
                           </div>
                           <DriverAvatar driver={{ ...d, color: accent }} size={96} />
@@ -1256,7 +1275,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                     </thead>
                     <tbody>
                       {driverStandings.map((d) => {
-                        const row = MATRIX_POSITIONS[d.id] || [11, 12, 13, 14, 15, 16];
+                        const row = MATRIX_POSITIONS_BY_ID[d.id] || [11, 12, 13, 14, 15, 16];
                         return (
                           <tr key={d.id} className="border-b border-zinc-900/80">
                             <td className="py-2 pr-3 font-bold sticky left-0 bg-zinc-950 whitespace-nowrap">
@@ -1975,7 +1994,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                   setFavDriverIds((prev) => {
                     const next = prev.includes(d.id)
                       ? prev.filter((x) => x !== d.id)
-                      : [...prev.slice(-1), d.id];
+                      : [...prev.slice(-2), d.id];
                     localStorage.setItem('apex_fav_drivers', JSON.stringify(next));
                     return next;
                   });
