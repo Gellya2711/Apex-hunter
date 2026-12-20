@@ -2667,15 +2667,17 @@ b: driverStandings.find((x) => x.id === driverB.id)?.points ?? driverB.points ??
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-400">Страна</span>
-                  <span className="font-bold">
-                    {selectedDriver.flag} {selectedDriver.country}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-zinc-400">Дебют</span>
-                  <span className="font-bold">{selectedDriver.debut}</span>
-                </div>
+  <span className="text-zinc-400">Страна</span>
+  <span className="font-bold">
+    {selectedDriver.flag} {careerStats?.country ?? selectedDriver.country ?? '—'}
+  </span>
+</div>
+<div className="flex justify-between">
+  <span className="text-zinc-400">Дебют</span>
+  <span className="font-bold">
+    {careerStats?.debut ?? selectedDriver.debut ?? '—'}
+  </span>
+</div>
               </div>
             </div>
           </div>
