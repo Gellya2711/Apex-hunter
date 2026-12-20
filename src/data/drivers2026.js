@@ -48,10 +48,20 @@ export const DRIVERS_2026 = [
   { id: 'PER', code: 'PER', name: 'Sergio Perez', number: 11, team: 'Cadillac', flag: '🇲🇽', color: '#C0C0C0', points: 15 },
   { id: 'BOT', code: 'BOT', name: 'Valtteri Bottas', number: 77, team: 'Cadillac', flag: '🇫🇮', color: '#C0C0C0', points: 12 },
 ].
-  map((driver) => {
+  .map((driver) => {
   const key = String(driver.code || driver.id || '').toUpperCase();
   return {
     ...driver,
     photo: DRIVER_PHOTOS_2026[key] || '',
+    teamName: driver.teamName || driver.team || 'F1 Team',
+    country: driver.country || driver.flag || '—',
+    debut: driver.debut || '—',
+    wins: driver.wins ?? 0,
+    dnfs: driver.dnfs ?? 0,
+    careerGPs: driver.careerGPs ?? 0,
+    careerPoints: driver.careerPoints ?? driver.points ?? 0,
+    podiums: driver.podiums ?? 0,
+    poles: driver.poles ?? 0,
   };
+});
 });
