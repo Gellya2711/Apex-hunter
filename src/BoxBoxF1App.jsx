@@ -1577,7 +1577,7 @@ useEffect(() => {
     cancelled = true;
   };
 }, []);
-const careerStats = useMemo(() => {
+
 const driverStandings = useMemo(
   () =>
     [...DRIVERS]
