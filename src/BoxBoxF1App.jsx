@@ -1862,7 +1862,7 @@ useEffect(() => {
                 </div>
                 <div className="flex items-center gap-2 flex-wrap text-[11px]">
                   <span className="text-amber-200/80 font-bold">Поул:</span>
-                  {['rus', 'ant', 'nor', 'lec'].map((id) => (
+                  {['RUS', 'ANT', 'NOR', 'LEC'].map((id) => (
                     <button
                       key={id}
                       type="button"
@@ -2633,26 +2633,25 @@ b: driverStandings.find((x) => x.id === driverB.id)?.points ?? driverB.points ??
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="grid grid-cols-2 gap-2.5 text-xs">
-  <div className="rounded-2xl bg-zinc-900 p-3">
-    <div className="text-zinc-400">Гран-при</div>
-    <div className="text-xl font-black">{careerStats?.gps ?? '—'}</div>
-  </div>
-  <div className="rounded-2xl bg-zinc-900 p-3">
-    <div className="text-zinc-400">Очки</div>
-    <div className="text-xl font-black text-emerald-400">
-      {careerStats?.points ?? '—'}
-    </div>
-  </div>
-  <div className="rounded-2xl bg-zinc-900 p-3">
-    <div className="text-zinc-400">Подиумы</div>
-    <div className="text-xl font-black">{careerStats?.podiums ?? '—'}</div>
-  </div>
-  <div className="rounded-2xl bg-zinc-900 p-3">
-    <div className="text-zinc-400">Поулы</div>
-    <div className="text-xl font-black">{careerStats?.poles ?? '—'}</div>
-  </div>
-</div>
+                  <div className="rounded-2xl bg-zinc-900 p-3">
+                    <div className="text-zinc-400">Гран-при</div>
+                    <div className="text-xl font-black">{careerStats?.gps ?? '—'}</div>
+                  </div>
+                  <div className="rounded-2xl bg-zinc-900 p-3">
+                    <div className="text-zinc-400">Очки</div>
+                    <div className="text-xl font-black text-emerald-400">
+                      {careerStats?.points ?? '—'}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-zinc-900 p-3">
+                    <div className="text-zinc-400">Подиумы</div>
+                    <div className="text-xl font-black">{careerStats?.podiums ?? '—'}</div>
+                  </div>
+                  <div className="rounded-2xl bg-zinc-900 p-3">
+                    <div className="text-zinc-400">Поулы</div>
+                    <div className="text-xl font-black">{careerStats?.poles ?? '—'}</div>
+                  </div>
+                </div>
               )}
 
               <div className="rounded-2xl bg-zinc-900/70 p-3.5 space-y-2 text-xs">
