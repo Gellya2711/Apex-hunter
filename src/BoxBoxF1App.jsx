@@ -1578,21 +1578,17 @@ useEffect(() => {
     cancelled = true;
   };
 }, []);
-  fetch('/data/season2026.json') 
-  const driverStandings = useMemo(
+
+const driverStandings = useMemo(
   () =>
     [...DRIVERS]
       .map((d) => ({
         ...d,
-        points:
-          seasonData?.driverPoints?.[d.id] ??
-          SEASON_POINTS_BY_ID[d.id] ??
-          d.points ??
-          0,
+        points: seasonData?.driverPoints?.[d.id] ?? null,
       }))
-      .sort((a, b) => b.points - a.points),
+      .sort((a, b) => (b.points ?? -1) - (a.points ?? -1)),
   [seasonData]
-);
+); 
 
 const teamStandings = useMemo(
   () =>
