@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Flag,
   Calendar,
-  Trophy,
+  Trophy, 
   BarChart3,
   Grid,
   X,
