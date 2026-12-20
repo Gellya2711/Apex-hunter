@@ -1583,7 +1583,7 @@ const driverStandings = useMemo(
     [...DRIVERS]
       .map((d) => ({
         ...d,
-        points: seasonData?.driverPoints?.[d.id] ?? null,
+        points: seasonData?.driverPoints?.[d.code] ?? seasonData?.driverPoints?.[d.id] ?? null,
       }))
       .sort((a, b) => (b.points ?? -1) - (a.points ?? -1)),
   [seasonData]
@@ -1659,7 +1659,8 @@ useEffect(() => {
   );
 const careerStats = useMemo(() => {
   if (!selectedDriver) return null;
-  const raw = careerData?.drivers?.[selectedDriver.id] ?? {};
+  const key = String(selectedDriver.code || selectedDriver.id || '').toUpperCase();
+const raw = careerData?.drivers?.[key] ?? careerData?.drivers?.[selectedDriver.id] ?? {};
   return {
     gps: raw.careerGPs ?? raw.gps ?? raw.starts ?? selectedDriver.careerGPs ?? null,
     points: raw.careerPoints ?? raw.points ?? selectedDriver.careerPoints ?? null,
