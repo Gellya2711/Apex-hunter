@@ -1229,6 +1229,10 @@ const TEAM_POINTS = {
   williams: 134,
   astonmartin: 98,
   racingbulls: 69,
+  alpine: 0,
+  haas: 0,
+  audi: 0,
+  cadillac: 0,
 };
 
 const MATRIX_POSITIONS = {
