@@ -161,7 +161,8 @@ async function fetchJsonWithRetry(url, retries = 3) {
       `OK ${code}: GPs=${careerGPs}, pts=${drivers[code].careerPoints}, wins=${wins}, pod=${podiums}, poles=${polesRaces.length}`
     );
   } catch (err) {
-    console.warn(`Skip ${code} (${driverId}): ${err.message}`);
+    const msg = err instanceof Error ? err.message : String(err);
+    console.warn(`Skip ${code} (${driverId}): ${msg}`);
   }
 
   await sleep(400);
