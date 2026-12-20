@@ -1,4 +1,41 @@
 {
-  "driverPoints": { "ANT": 204, "RUS": 192 },
-  "teamPoints": { "mercedes": 736, "mclaren": 580 }
-}
+  "updatedAt": "2026-12-20",
+  "source": "jolpica-f1 / manual-export",
+  "driverPoints": {
+    "ANT": null,
+    "RUS": null,
+    "NOR": null,
+    "PIA": null,
+    "LEC": null,
+    "HAM": null,
+    "VER": null,
+    "HAD": null,
+    "LAW": null,
+    "LIN": null,
+    "GAS": null,
+    "COL": null,
+    "ALO": null,
+    "STR": null,
+    "SAI": null,
+    "ALB": null,
+    "HUL": null,
+    "BOR": null,
+    "OCO": null,
+    "BEA": null,
+    "PER": null,
+    "BOT": null
+  },
+  "teamPoints": {
+    "mercedes": null,
+    "mclaren": null,
+    "ferrari": null,
+    "redbull": null,
+    "racingbulls": null,
+    "astonmartin": null,
+    "williams": null,
+    "alpine": null,
+    "haas": null,
+    "audi": null,
+    "cadillac": null
+  }
+} 
