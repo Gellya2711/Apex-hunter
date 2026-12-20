@@ -16,7 +16,13 @@ export default function DriverAvatar({ driver, size = 84, className = '' }) {
   if (photoSrc && !imgFailed) {
     return (
       <img
-        src={photoSrc}
+        const rawPhoto = driver?.photo || '';
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const photoSrc = rawPhoto
+    ? /^https?:\/\//i.test(rawPhoto)
+      ? rawPhoto
+      : `${baseUrl.replace(/\/?$/, '/')}${rawPhoto.replace(/^\/+/, '')}`
+    : '';
         alt={driver?.name || code}
         onError={() => setImgFailed(true)}
         style={{ width: size, height: size, borderColor: `${color}88` }}
