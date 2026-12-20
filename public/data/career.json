@@ -57,31 +57,31 @@
       "debut": "2007 Australian Grand Prix"
     },
     "VER": {
-      "careerGPs": null,
-      "careerPoints": null,
-      "wins": null,
-      "podiums": null,
-      "poles": null,
+      "careerGPs": 256,
+      "careerPoints": 3622.5,
+      "wins": 76,
+      "podiums": 141,
+      "poles": 68,
       "country": "Netherlands",
-      "debut": "—"
+      "debut": "2015 Australian Grand Prix"
     },
     "HAD": {
-      "careerGPs": null,
-      "careerPoints": null,
-      "wins": null,
-      "podiums": null,
-      "poles": null,
+      "careerGPs": 44,
+      "careerPoints": 180,
+      "wins": 0,
+      "podiums": 4,
+      "poles": 4,
       "country": "France",
-      "debut": "—"
+      "debut": "2025 Australian Grand Prix"
     },
     "LAW": {
-      "careerGPs": null,
-      "careerPoints": null,
-      "wins": null,
-      "podiums": null,
-      "poles": null,
+      "careerGPs": 58,
+      "careerPoints": 128,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
       "country": "New Zealand",
-      "debut": "—"
+      "debut": "2023 Dutch Grand Prix"
     },
     "LIN": {
       "careerGPs": null,
@@ -138,13 +138,13 @@
       "debut": "2015 Australian Grand Prix"
     },
     "ALB": {
-      "careerGPs": null,
-      "careerPoints": null,
-      "wins": null,
-      "podiums": null,
-      "poles": null,
+      "careerGPs": 152,
+      "careerPoints": 313,
+      "wins": 0,
+      "podiums": 2,
+      "poles": 1,
       "country": "Thailand",
-      "debut": "—"
+      "debut": "2019 Australian Grand Prix"
     },
     "HUL": {
       "careerGPs": null,
@@ -156,22 +156,22 @@
       "debut": "—"
     },
     "BOR": {
-      "careerGPs": null,
-      "careerPoints": null,
-      "wins": null,
-      "podiums": null,
-      "poles": null,
+      "careerGPs": 47,
+      "careerPoints": 34,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
       "country": "Brazil",
-      "debut": "—"
+      "debut": "2025 Australian Grand Prix"
     },
     "OCO": {
-      "careerGPs": null,
-      "careerPoints": null,
-      "wins": null,
-      "podiums": null,
-      "poles": null,
+      "careerGPs": 198,
+      "careerPoints": 481,
+      "wins": 1,
+      "podiums": 4,
+      "poles": 0,
       "country": "France",
-      "debut": "—"
+      "debut": "2016 Belgian Grand Prix"
     },
     "BEA": {
       "careerGPs": 50,
