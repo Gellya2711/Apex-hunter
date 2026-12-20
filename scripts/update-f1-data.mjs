@@ -263,10 +263,7 @@ async function main() {
     drivers: {},
   });
 
-  const nextCareer = {
-    ...existingCareer,
-    updatedAt: nowDate,
-  };
+  const nextCareer = await updateCareerData(existingCareer, nowDate);
 
   await fs.writeFile(CAREER_PATH, JSON.stringify(nextCareer, null, 2) + '\n', 'utf8');
   console.log('Updated F1 data files for', nowDate);
