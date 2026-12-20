@@ -1555,19 +1555,29 @@ export default function App() {
   const pastTracks = useMemo(() => TRACKS.filter((t) => t.completed), []);
   const nextTrack = upcomingTracks[0] || TRACKS[0];
   const [seasonData, setSeasonData] = useState(null);
+const [careerData, setCareerData] = useState(null);
 
 useEffect(() => {
   let cancelled = false;
-  fetch('/data/season2026.json', { cache: 'no-store' })
+
+  fetch(resolvePublicAsset('data/season2026.json'), { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (!cancelled && data) setSeasonData(data);
     })
     .catch(() => {});
+
+  fetch(resolvePublicAsset('data/career.json'), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!cancelled && data) setCareerData(data);
+    })
+    .catch(() => {});
+
   return () => {
     cancelled = true;
   };
-}, []); 
+}, []);
   fetch('/data/season2026.json') 
   const driverStandings = useMemo(
   () =>
