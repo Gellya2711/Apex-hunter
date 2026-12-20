@@ -1536,17 +1536,6 @@ export default function App() {
   const [widgetTopMode, setWidgetTopMode] = useState('drivers');
   const [themeMode, setThemeMode] = useState('neon');
   const [secondsLeft, setSecondsLeft] = useState(2 * 86400 + 5 * 3600 + 34 * 60 + 19);
-  const rawCareer = careerData?.drivers?.[selectedDriver.id] ?? {};
-const careerStats = {
-  gps: rawCareer.careerGPs ?? rawCareer.gps ?? rawCareer.starts ?? null,
-  points: rawCareer.careerPoints ?? rawCareer.points ?? null,
-  podiums: rawCareer.podiums ?? null,
-  poles: rawCareer.poles ?? null,
-  wins: rawCareer.wins ?? null,
-  country: rawCareer.country ?? selectedDriver.country ?? '—',
-  debut: rawCareer.debut ?? selectedDriver.debut ?? '—',
-};
-
   const carouselRef = useRef(null);
 
   useEffect(() => {
@@ -1588,7 +1577,19 @@ useEffect(() => {
     cancelled = true;
   };
 }, []);
-
+const careerStats = useMemo(() => {
+  if (!selectedDriver) return null;
+  const raw = careerData?.drivers?.[selectedDriver.id] ?? {};
+  return {
+    gps: raw.careerGPs ?? raw.gps ?? raw.starts ?? selectedDriver.careerGPs ?? null,
+    points: raw.careerPoints ?? raw.points ?? selectedDriver.careerPoints ?? null,
+    podiums: raw.podiums ?? selectedDriver.podiums ?? null,
+    poles: raw.poles ?? selectedDriver.poles ?? null,
+    wins: raw.wins ?? selectedDriver.wins ?? null,
+    country: raw.country ?? selectedDriver.country ?? '—',
+    debut: raw.debut ?? selectedDriver.debut ?? '—',
+  };
+}, [careerData, selectedDriver]);
 const driverStandings = useMemo(
   () =>
     [...DRIVERS]
@@ -2632,25 +2633,26 @@ b: driverStandings.find((x) => x.id === driverB.id)?.points ?? driverB.points ??
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
-                  <div className="rounded-2xl bg-zinc-900 p-3">
-                    <div className="text-zinc-400">Гран-при</div>
-                    <div className="text-xl font-black">{selectedDriver.careerGPs}</div>
-                  </div>
-                  <div className="rounded-2xl bg-zinc-900 p-3">
-                    <div className="text-zinc-400">Очки</div>
-                    <div className="text-xl font-black text-emerald-400">
-                      {selectedDriver.careerPoints}
-                    </div>
-                  </div>
-                  <div className="rounded-2xl bg-zinc-900 p-3">
-                    <div className="text-zinc-400">Подиумы</div>
-                    <div className="text-xl font-black">{selectedDriver.podiums}</div>
-                  </div>
-                  <div className="rounded-2xl bg-zinc-900 p-3">
-                    <div className="text-zinc-400">Поулы</div>
-                    <div className="text-xl font-black">{selectedDriver.poles}</div>
-                  </div>
-                </div>
+                <div className="grid grid-cols-2 gap-2.5 text-xs">
+  <div className="rounded-2xl bg-zinc-900 p-3">
+    <div className="text-zinc-400">Гран-при</div>
+    <div className="text-xl font-black">{careerStats?.gps ?? '—'}</div>
+  </div>
+  <div className="rounded-2xl bg-zinc-900 p-3">
+    <div className="text-zinc-400">Очки</div>
+    <div className="text-xl font-black text-emerald-400">
+      {careerStats?.points ?? '—'}
+    </div>
+  </div>
+  <div className="rounded-2xl bg-zinc-900 p-3">
+    <div className="text-zinc-400">Подиумы</div>
+    <div className="text-xl font-black">{careerStats?.podiums ?? '—'}</div>
+  </div>
+  <div className="rounded-2xl bg-zinc-900 p-3">
+    <div className="text-zinc-400">Поулы</div>
+    <div className="text-xl font-black">{careerStats?.poles ?? '—'}</div>
+  </div>
+</div>
               )}
 
               <div className="rounded-2xl bg-zinc-900/70 p-3.5 space-y-2 text-xs">
