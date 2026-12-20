@@ -1783,7 +1783,7 @@ useEffect(() => {
                           </div>
                           <div className="text-xl font-black truncate">{tm.name}</div>
                           <div className="text-xs text-white/75">
-                            {tm.drivers} · {teamStandings.find((x) => x.id === t.id)?.points ?? 0} ПТС
+                            {tm.drivers} · {teamStandings.find((x) => x.id === tm.id)?.points ?? 0} ПТС
                           </div>
                         </div>
                         <TeamCarVisual team={tm} accent={accent} />
@@ -2199,8 +2199,8 @@ useEffect(() => {
                   {[
                     {
                       lbl: 'Очки сезона',
-                      a: driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0,
-b: driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0,
+                      a: driverStandings.find((x) => x.id === driverA.id)?.points ?? driverA.points ?? 0,
+b: driverStandings.find((x) => x.id === driverB.id)?.points ?? driverB.points ?? 0,
                     },
                     { lbl: 'Победы (карьера)', a: driverA.wins, b: driverB.wins },
                     { lbl: 'Подиумы (карьера)', a: driverA.podiums, b: driverB.podiums },
@@ -2355,7 +2355,7 @@ b: driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0,
                           {driverA.name} #{driverA.number}
                         </div>
                         <div className="text-xs text-zinc-400">
-                          {driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0} ПТС · {driverA.wins} побед
+                          {driverStandings.find((x) => x.id === driverA.id)?.points ?? driverA.points ?? 0} ПТС · {driverA.wins} побед
                         </div>
                       </div>
                       <DriverPortraitVisual
@@ -2373,7 +2373,7 @@ b: driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0,
                           {TEAMS[0].name} · {TEAMS[0].chassis}
                         </div>
                         <div className="text-xs text-zinc-400">
-                          {teamStandings.find((x) => x.id === t.id)?.points ?? 0} ПТС · {TEAMS[0].drivers}
+                          {teamStandings.find((x) => x.id === TEAMS[0].id)?.points ?? 0} ПТС · {TEAMS[0].drivers}
                         </div>
                       </div>
                       <TeamCarVisual
@@ -2596,7 +2596,7 @@ b: driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0,
                   <div className="rounded-2xl bg-zinc-900 p-3">
                     <div className="text-zinc-400">Очки</div>
                     <div className="text-xl font-black text-emerald-400">
-                      {driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0}
+                      {driverStandings.find((x) => x.id === selectedDriver.id)?.points ?? selectedDriver.points ?? 0}
                     </div>
                   </div>
                   <div className="rounded-2xl bg-zinc-900 p-3">
@@ -2719,8 +2719,8 @@ b: driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0,
                   <div className="text-zinc-400">Очки</div>
                   <div className="text-xl font-black text-emerald-400">
                     {teamModalScope === 'season'
-                      ? teamStandings.find((x) => x.id === t.id)?.points ?? 0
-                      : selectedTeam.careerPoints}
+                      ? teamStandings.find((x) => x.id === TEAMS[0].id)?.points ?? 0
+                      : selectedTeam.id}
                   </div>
                 </div>
                 <div className="rounded-2xl bg-zinc-900 p-3">
@@ -2819,9 +2819,7 @@ b: driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0,
               <button
                 key={t.id}
                 type="button"
-                onClick={() => {
-                  setFavTeamId(t.id);
-                  onClick={() => setFavTeamId(t.id)}
+                onClick={() => setFavTeamId(t.id)}
                 className={`p-2.5 rounded-2xl border text-left text-xs font-bold ${
                   active
                     ? 'border-emerald-400/70 bg-emerald-500/15 text-white'
