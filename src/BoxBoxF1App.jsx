@@ -586,7 +586,7 @@ function DriverPortraitVisual({ driver, accent = '#10b981', compact = false }) {
 }
 
 function TeamCarVisual({ team, accent = '#00d2be', compact = false }) {
-  const chassis = team?.chassis || 'F1';
+  const chassis = team?.code || chassis text-[9px] whitespace-nowrap 
   const driverCar = DRIVERS.find((d) => d.teamId === team?.id)?.car;
 
   return (
@@ -870,7 +870,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
   return (
     <PreviewErrorBoundary>
       <div
-        className={`min-h-screen text-white pb-24 selection:bg-emerald-400 selection:text-black ${
+        className={`min-h-screen text-white pb-32 selection:bg-emerald-400 selection:text-black ${
           themeMode === 'pitwall'
             ? 'bg-gradient-to-b from-slate-950 via-zinc-950 to-black'
             : 'bg-black'
@@ -1017,7 +1017,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
 
               {/* Bright Pick'em Card + Friends Mini-League */}
               <section className="rounded-3xl bg-gradient-to-br from-amber-500/25 via-rose-500/15 to-zinc-950 border border-amber-400/40 p-4 space-y-3.5">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-start justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-300" />
                     <h3 className="text-sm font-black uppercase tracking-wider text-amber-200">
