@@ -122,31 +122,7 @@ for (const [code, prev] of Object.entries(drivers)) {
         `${API_BASE}/drivers/${driverId}/qualifying/1.json?limit=${limit}&offset=${offset}`,
       (mr) => mr.RaceTable?.Races
     );
-async function fetchJsonWithRetry(url, retries = 3) {
-  let lastErr = new Error(`Failed to fetch ${url}`);
-  for (let attempt = 1; attempt <= retries; attempt++) {
-    try {
-      const res = await fetch(url, {
-        headers: { 'User-Agent': 'ApexHunterF1Bot/1.0 (GitHub Actions)' },
-      });
-      if (res.status === 429) {
-        lastErr = new Error(`HTTP 429 for ${url}`);
-        await sleep(2500 * attempt);
-        continue;
-      }
-      if (!res.ok) {
-        lastErr = new Error(`HTTP ${res.status} for ${url}`);
-        await sleep(1000 * attempt);
-        continue;
-      }
-      return await res.json();
-    } catch (err) {
-      lastErr = err instanceof Error ? err : new Error(String(err));
-      await sleep(1200 * attempt);
-    }
-  }
-  throw lastErr;
-}
+
     drivers[code] = {
       ...prev,
       careerGPs,
