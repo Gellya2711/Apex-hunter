@@ -1,28 +1,204 @@
 {
   "updatedAt": "2026-12-20",
-  "source": "jolpica-f1 / manual-export",
+  "source": "jolpica-f1",
   "drivers": {
-    "ANT": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Italy", "debut": "—" },
-    "RUS": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
-    "NOR": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
-    "PIA": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Australia", "debut": "—" },
-    "LEC": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Monaco", "debut": "2019 Australian GP" },
-    "HAM": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
-    "VER": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Netherlands", "debut": "—" },
-    "HAD": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "France", "debut": "—" },
-    "LAW": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "New Zealand", "debut": "—" },
-    "LIN": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
-    "GAS": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "France", "debut": "—" },
-    "COL": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Argentina", "debut": "—" },
-    "ALO": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Spain", "debut": "—" },
-    "STR": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Canada", "debut": "—" },
-    "SAI": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Spain", "debut": "—" },
-    "ALB": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Thailand", "debut": "—" },
-    "HUL": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Germany", "debut": "—" },
-    "BOR": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Brazil", "debut": "—" },
-    "OCO": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "France", "debut": "—" },
-    "BEA": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
-    "PER": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Mexico", "debut": "—" },
-    "BOT": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Finland", "debut": "—" }
+    "ANT": {
+      "careerGPs": 47,
+      "careerPoints": 546,
+      "wins": 10,
+      "podiums": 21,
+      "poles": 11,
+      "country": "Italy",
+      "debut": "2025 Australian Grand Prix"
+    },
+    "RUS": {
+      "careerGPs": 175,
+      "careerPoints": 1213,
+      "wins": 8,
+      "podiums": 33,
+      "poles": 21,
+      "country": "United Kingdom",
+      "debut": "2019 Australian Grand Prix"
+    },
+    "NOR": {
+      "careerGPs": 175,
+      "careerPoints": 1595,
+      "wins": 14,
+      "podiums": 51,
+      "poles": 36,
+      "country": "United Kingdom",
+      "debut": "2019 Australian Grand Prix"
+    },
+    "PIA": {
+      "careerGPs": 93,
+      "careerPoints": 907,
+      "wins": 9,
+      "podiums": 31,
+      "poles": 15,
+      "country": "Australia",
+      "debut": "2023 Bahrain Grand Prix"
+    },
+    "LEC": {
+      "careerGPs": 196,
+      "careerPoints": 1816,
+      "wins": 9,
+      "podiums": 56,
+      "poles": 35,
+      "country": "Monaco",
+      "debut": "2019 Australian GP"
+    },
+    "HAM": {
+      "careerGPs": 403,
+      "careerPoints": 5211.5,
+      "wins": 106,
+      "podiums": 209,
+      "poles": 120,
+      "country": "United Kingdom",
+      "debut": "2007 Australian Grand Prix"
+    },
+    "VER": {
+      "careerGPs": null,
+      "careerPoints": null,
+      "wins": null,
+      "podiums": null,
+      "poles": null,
+      "country": "Netherlands",
+      "debut": "—"
+    },
+    "HAD": {
+      "careerGPs": null,
+      "careerPoints": null,
+      "wins": null,
+      "podiums": null,
+      "poles": null,
+      "country": "France",
+      "debut": "—"
+    },
+    "LAW": {
+      "careerGPs": null,
+      "careerPoints": null,
+      "wins": null,
+      "podiums": null,
+      "poles": null,
+      "country": "New Zealand",
+      "debut": "—"
+    },
+    "LIN": {
+      "careerGPs": null,
+      "careerPoints": null,
+      "wins": null,
+      "podiums": null,
+      "poles": null,
+      "country": "United Kingdom",
+      "debut": "—"
+    },
+    "GAS": {
+      "careerGPs": 201,
+      "careerPoints": 498,
+      "wins": 1,
+      "podiums": 5,
+      "poles": 1,
+      "country": "France",
+      "debut": "2017 Malaysian Grand Prix"
+    },
+    "COL": {
+      "careerGPs": 50,
+      "careerPoints": 40,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "country": "Argentina",
+      "debut": "2024 Italian Grand Prix"
+    },
+    "ALO": {
+      "careerGPs": 451,
+      "careerPoints": 2387,
+      "wins": 32,
+      "podiums": 106,
+      "poles": 23,
+      "country": "Spain",
+      "debut": "2001 Australian Grand Prix"
+    },
+    "STR": {
+      "careerGPs": 214,
+      "careerPoints": 315,
+      "wins": 0,
+      "podiums": 3,
+      "poles": 1,
+      "country": "Canada",
+      "debut": "2017 Australian Grand Prix"
+    },
+    "SAI": {
+      "careerGPs": 255,
+      "careerPoints": 1268.5,
+      "wins": 4,
+      "podiums": 29,
+      "poles": 11,
+      "country": "Spain",
+      "debut": "2015 Australian Grand Prix"
+    },
+    "ALB": {
+      "careerGPs": null,
+      "careerPoints": null,
+      "wins": null,
+      "podiums": null,
+      "poles": null,
+      "country": "Thailand",
+      "debut": "—"
+    },
+    "HUL": {
+      "careerGPs": null,
+      "careerPoints": null,
+      "wins": null,
+      "podiums": null,
+      "poles": null,
+      "country": "Germany",
+      "debut": "—"
+    },
+    "BOR": {
+      "careerGPs": null,
+      "careerPoints": null,
+      "wins": null,
+      "podiums": null,
+      "poles": null,
+      "country": "Brazil",
+      "debut": "—"
+    },
+    "OCO": {
+      "careerGPs": null,
+      "careerPoints": null,
+      "wins": null,
+      "podiums": null,
+      "poles": null,
+      "country": "France",
+      "debut": "—"
+    },
+    "BEA": {
+      "careerGPs": 50,
+      "careerPoints": 66,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "country": "United Kingdom",
+      "debut": "2024 Saudi Arabian Grand Prix"
+    },
+    "PER": {
+      "careerGPs": 306,
+      "careerPoints": 1585,
+      "wins": 6,
+      "podiums": 39,
+      "poles": 4,
+      "country": "Mexico",
+      "debut": "2011 Australian Grand Prix"
+    },
+    "BOT": {
+      "careerGPs": 270,
+      "careerPoints": 1788,
+      "wins": 10,
+      "podiums": 67,
+      "poles": 19,
+      "country": "Finland",
+      "debut": "2013 Australian Grand Prix"
+    }
   }
 }
