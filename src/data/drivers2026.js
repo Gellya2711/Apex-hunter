@@ -64,4 +64,3 @@ export const DRIVERS_2026 = [
     poles: driver.poles ?? 0,
   };
 });
-});
