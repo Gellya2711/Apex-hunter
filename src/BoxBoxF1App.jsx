@@ -2720,7 +2720,7 @@ b: driverStandings.find((x) => x.id === driverB.id)?.points ?? driverB.points ??
                   <div className="text-xl font-black text-emerald-400">
                     {teamModalScope === 'season'
                       ? teamStandings.find((x) => x.id === TEAMS[0].id)?.points ?? 0
-                      : selectedTeam.id}
+                      : selectedTeam.careerPoints}
                   </div>
                 </div>
                 <div className="rounded-2xl bg-zinc-900 p-3">
