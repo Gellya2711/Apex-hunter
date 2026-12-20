@@ -1,9 +1,9 @@
-name: Update F1 Career Stats
+name: Update F1 Data
 
 on:
   schedule:
     - cron: '0 6 * * 1' # каждый понедельник в 06:00 UTC
-  workflow_dispatch: # ручной запуск из вкладки Actions в один клик
+  workflow_dispatch: # ручной запуск из вкладки Actions
 
 permissions:
   contents: write
@@ -16,11 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Fetch Jolpica F1 stats and update career.json
+      - name: Fetch Jolpica F1 career and season standings
         run: node scripts/update-career.mjs
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/career.json
-          git diff --staged --quiet || (git commit -m "chore: update career.json from jolpica-f1" && git push)
+          git add public/data/career.json public/data/season2026.json
+          git diff --staged --quiet || (git commit -m "chore: update career.json and season2026.json" && git push)
