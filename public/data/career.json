@@ -84,13 +84,13 @@
       "debut": "2023 Dutch Grand Prix"
     },
     "LIN": {
-      "careerGPs": null,
-      "careerPoints": null,
-      "wins": null,
-      "podiums": null,
-      "poles": null,
+      "careerGPs": 0,
+      "careerPoints": 0,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
       "country": "United Kingdom",
-      "debut": "—"
+      "debut": "2026 Australian Grand Prix"
     },
     "GAS": {
       "careerGPs": 201,
