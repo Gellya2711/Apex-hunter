@@ -1,10 +1,4 @@
 {
-  "updatedAt": "2026-12-20T00:00:00Z",
-  "season": 2026,
-  "driverPoints": { "ANT": 0, "RUS": 0, "LEC": 0 },
-  "teamPoints": { "mercedes": 0, "ferrari": 0, "mclaren": 0 },
-  "matrix": { "ANT": [], "RUS": [] },
-  "rounds": {
-    "1": { "completed": true, "pole": "RUS", "winner": "ANT", "podium": ["ANT", "RUS", "NOR"] }
-  }
+  "driverPoints": { "ANT": 204, "RUS": 192 },
+  "teamPoints": { "mercedes": 736, "mclaren": 580 }
 }
