@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '28'
 
       - name: Fetch and update F1 JSON
         run: node scripts/update-f1-data.mjs
