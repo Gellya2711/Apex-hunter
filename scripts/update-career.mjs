@@ -31,22 +31,27 @@ const CODE_TO_DRIVER_ID = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchJsonWithRetry(url, retries = 3) {
-  let lastErr;
+async function fetchJsonWithRetry(url, retries = 4) {
+  let lastErr = new Error(`Failed to fetch ${url}`);
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, {
         headers: { 'User-Agent': 'ApexHunterF1Bot/1.0 (GitHub Actions)' },
       });
       if (res.status === 429) {
-        await sleep(1500 * attempt);
+        lastErr = new Error(`HTTP 429 for ${url}`);
+        await sleep(2500 * attempt);
         continue;
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        lastErr = new Error(`HTTP ${res.status} for ${url}`);
+        await sleep(1200 * attempt);
+        continue;
+      }
       return await res.json();
     } catch (err) {
-      lastErr = err;
-      await sleep(700 * attempt);
+      lastErr = err instanceof Error ? err : new Error(String(err));
+      await sleep(1400 * attempt);
     }
   }
   throw lastErr;
@@ -59,14 +64,14 @@ async function fetchAllPages(buildUrl, pickArray) {
 
   while (true) {
     const json = await fetchJsonWithRetry(buildUrl(limit, offset));
-    const mrData = json.MRData || {};
+    const mrData = json?.MRData || {};
     const chunk = pickArray(mrData) || [];
     all.push(...chunk);
 
     const total = Number(mrData.total || 0);
     offset += chunk.length;
     if (chunk.length === 0 || offset >= total) break;
-    await sleep(250);
+    await sleep(350);
   }
   return all;
 }
@@ -141,7 +146,7 @@ for (const [code, prev] of Object.entries(drivers)) {
     console.warn(`Skip ${code} (${driverId}): ${msg}`);
   }
 
-  await sleep(400);
+  await sleep(1000);
 }
 
 if (updatedCount === 0) {
