@@ -1,12 +1,24 @@
 import React, { useEffect, useState } from 'react';
 
+export function resolvePublicAsset(src) {
+  if (!src) return '';
+  const trimmed = String(src).trim();
+  if (/^(https?:\/\/|data:|blob:)/i.test(trimmed)) return trimmed;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+  const clean = trimmed.replace(/^\/+/, '');
+  if (base !== '/' && clean.startsWith(base.replace(/^\/+/, ''))) {
+    return `/${clean}`;
+  }
+  return `${base}${clean}`;
+}
+
 export default function DriverAvatar({ driver, size = 84, className = '' }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   const color = driver?.color || '#22d3ee';
   const code = driver?.code || 'F1';
   const number = driver?.number ?? '';
-  const photoSrc = driver?.photo || '';
+  const photoSrc = resolvePublicAsset(driver?.photo || '');
   const gradId = `carGrad-${driver?.id || code}-${size}`;
 
   useEffect(() => {
@@ -16,13 +28,7 @@ export default function DriverAvatar({ driver, size = 84, className = '' }) {
   if (photoSrc && !imgFailed) {
     return (
       <img
-        const rawPhoto = driver?.photo || '';
-  const baseUrl = import.meta.env.BASE_URL || '/';
-  const photoSrc = rawPhoto
-    ? /^https?:\/\//i.test(rawPhoto)
-      ? rawPhoto
-      : `${baseUrl.replace(/\/?$/, '/')}${rawPhoto.replace(/^\/+/, '')}`
-    : '';
+        src={photoSrc}
         alt={driver?.name || code}
         onError={() => setImgFailed(true)}
         style={{ width: size, height: size, borderColor: `${color}88` }}
