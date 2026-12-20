@@ -586,7 +586,7 @@ function DriverPortraitVisual({ driver, accent = '#10b981', compact = false }) {
 }
 
 function TeamCarVisual({ team, accent = '#00d2be', compact = false }) {
-  const chassis = team?.code || chassis text-[9px] whitespace-nowrap 
+  const chassis = team?.code || team?.chassis || 'F1'; 
   const driverCar = DRIVERS.find((d) => d.teamId === team?.id)?.car;
 
   return (
@@ -611,7 +611,7 @@ function TeamCarVisual({ team, accent = '#00d2be', compact = false }) {
         >
           {!compact && (
             <div className="flex items-center justify-between text-[9px] font-black text-white/85">
-              <span>{team?.code || 'F1'}</span>
+              <span>{team?.code || chassis}</span>  
               <span>{chassis}</span>
             </div>
           )}
