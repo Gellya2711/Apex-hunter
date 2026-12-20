@@ -108,5 +108,84 @@ const next = {
   source: 'jolpica-f1',
   drivers,
 };
+const SEASON_PATH = path.resolve('public/data/season2026.json');
+const SEASON_YEAR = '2026';
 
+const DRIVER_ID_TO_CODE = Object.fromEntries(
+  Object.entries(CODE_TO_DRIVER_ID).map(([code, id]) => [id, code])
+);
+
+const CONSTRUCTOR_ID_TO_TEAM_ID = {
+  mercedes: 'mercedes',
+  mclaren: 'mclaren',
+  ferrari: 'ferrari',
+  red_bull: 'redbull',
+  rb: 'racingbulls',
+  aston_martin: 'astonmartin',
+  williams: 'williams',
+  alpine: 'alpine',
+  haas: 'haas',
+  audi: 'audi',
+  cadillac: 'cadillac',
+};
+
+async function updateSeasonStandings() {
+  const driverPoints = {};
+  const teamPoints = {};
+
+  try {
+    const res = await fetch(`${API_BASE}/${SEASON_YEAR}/driverStandings.json`);
+    if (res.ok) {
+      const json = await res.json();
+      const lists = json.MRData?.StandingsTable?.StandingsLists || [];
+      const standings = lists[0]?.DriverStandings || [];
+      for (const row of standings) {
+        const id = row.Driver?.driverId;
+        const code = DRIVER_ID_TO_CODE[id] || row.Driver?.code?.toUpperCase();
+        if (code) driverPoints[code] = Number(row.points || 0);
+      }
+    }
+  } catch (err) {
+    console.warn('Skip driverStandings:', err.message);
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/${SEASON_YEAR}/constructorStandings.json`);
+    if (res.ok) {
+      const json = await res.json();
+      const lists = json.MRData?.StandingsTable?.StandingsLists || [];
+      const standings = lists[0]?.ConstructorStandings || [];
+      for (const row of standings) {
+        const id = row.Constructor?.constructorId;
+        const teamId = CONSTRUCTOR_ID_TO_TEAM_ID[id] || id;
+        if (teamId) teamPoints[teamId] = Number(row.points || 0);
+      }
+    }
+  } catch (err) {
+    console.warn('Skip constructorStandings:', err.message);
+  }
+
+  if (Object.keys(driverPoints).length === 0 && Object.keys(teamPoints).length === 0) {
+    return;
+  }
+
+  let prevSeason = {};
+  try {
+    prevSeason = JSON.parse(await fs.readFile(SEASON_PATH, 'utf8'));
+  } catch {}
+
+  const nextSeason = {
+    ...prevSeason,
+    season: Number(SEASON_YEAR),
+    updatedAt: new Date().toISOString().slice(0, 10),
+    source: 'jolpica-f1',
+    driverPoints: { ...(prevSeason.driverPoints || {}), ...driverPoints },
+    teamPoints: { ...(prevSeason.teamPoints || {}), ...teamPoints },
+  };
+
+  await fs.mkdir(path.dirname(SEASON_PATH), { recursive: true });
+  await fs.writeFile(SEASON_PATH, JSON.stringify(nextSeason, null, 2) + '\n', 'utf8');
+}
+
+await updateSeasonStandings();
 await fs.writeFile(CAREER_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8');
