@@ -1594,7 +1594,7 @@ const teamStandings = useMemo(
     [...TEAMS]
       .map((t) => ({
         ...t,
-        teamStandings.find((x) => x.id === selectedTeam.id)?.points ?? 0,
+        points: seasonData?.teamPoints?.[t.id] ?? TEAM_POINTS[t.id] ?? 0,
       }))
       .sort((a, b) => b.points - a.points),
   [seasonData]
@@ -2739,8 +2739,8 @@ b: driverStandings.find((x) => x.id === driverB.id)?.points ?? driverB.points ??
                   <div className="text-zinc-400">Очки</div>
                   <div className="text-xl font-black text-emerald-400">
                     {teamModalScope === 'season'
-                      ? teamStandings.find((x) => x.id === TEAMS[0].id)?.points ?? 0
-                      : selectedTeam.careerPoints}
+  ? teamStandings.find((x) => x.id === selectedTeam.id)?.points ?? 0
+  : selectedTeam.careerPoints}
                   </div>
                 </div>
                 <div className="rounded-2xl bg-zinc-900 p-3">
