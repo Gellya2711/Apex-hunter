@@ -28,7 +28,16 @@ const CODE_TO_DRIVER_ID = {
   PER: 'perez',
   BOT: 'bottas',
 };
-
+const CAREER_FALLBACKS = {
+  LIN: {
+    careerGPs: 0,
+    careerPoints: 0,
+    wins: 0,
+    podiums: 0,
+    poles: 0,
+    debut: '2026 Australian Grand Prix',
+  },
+};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchJsonWithRetry(url, retries = 4) {
@@ -84,10 +93,23 @@ let updatedCount = 0;
 
 for (const [code, prev] of Object.entries(drivers)) {
   const driverId = CODE_TO_DRIVER_ID[code];
-  if (!driverId) {
-    console.warn(`No driverId mapping for ${code}`);
-    continue;
-  }
+    if (races.length === 0) {
+      const fb = CAREER_FALLBACKS[code];
+      if (fb) {
+        drivers[code] = {
+          ...prev,
+          careerGPs: prev?.careerGPs ?? fb.careerGPs,
+          careerPoints: prev?.careerPoints ?? fb.careerPoints,
+          wins: prev?.wins ?? fb.wins,
+          podiums: prev?.podiums ?? fb.podiums,
+          poles: prev?.poles ?? fb.poles,
+          debut: prev?.debut && prev.debut !== '—' ? prev.debut : fb.debut,
+        };
+        updatedCount += 1;
+      }
+      console.warn(`Empty results for ${code} (${driverId}), using fallback/previous`);
+      continue;
+    }
 
   try {
     const races = await fetchAllPages(
