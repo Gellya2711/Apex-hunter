@@ -1530,7 +1530,7 @@ export default function App() {
   const [compareA, setCompareA] = useState('ANT');
   const [compareB, setCompareB] = useState('NOR');
   const [pickemWinner, setPickemWinner] = useState('ANT');
-  const [pickemPole, setPickemPole] = useState('rus');
+  const [pickemPole, setPickemPole] = useState('RUS');
   const [bingoChecked, setBingoChecked] = useState([0, 2]);
   const [activeWidgetIdx, setActiveWidgetIdx] = useState(0);
   const [widgetTopMode, setWidgetTopMode] = useState('drivers');
@@ -1554,7 +1554,21 @@ export default function App() {
   const upcomingTracks = useMemo(() => TRACKS.filter((t) => !t.completed), []);
   const pastTracks = useMemo(() => TRACKS.filter((t) => t.completed), []);
   const nextTrack = upcomingTracks[0] || TRACKS[0];
+  const [seasonData, setSeasonData] = useState(null);
 
+useEffect(() => {
+  let cancelled = false;
+  fetch('/data/season2026.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!cancelled && data) setSeasonData(data);
+    })
+    .catch(() => {});
+  return () => {
+    cancelled = true;
+  };
+}, []); 
+  fetch('/data/season2026.json') 
   const driverStandings = useMemo(
   () =>
     [...DRIVERS]
@@ -1596,20 +1610,6 @@ const [favTeamId, setFavTeamId] = useState(() => {
     return TEAMS[0]?.id || 'mercedes';
   }
 });
-  const [seasonData, setSeasonData] = useState(null);
-
-useEffect(() => {
-  let cancelled = false;
-  fetch('/data/season2026.json', { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (!cancelled && data) setSeasonData(data);
-    })
-    .catch(() => {});
-  return () => {
-    cancelled = true;
-  };
-}, []);
   useEffect(() => {
   try {
     localStorage.setItem('apex_fav_drivers', JSON.stringify(favDriverIds));
