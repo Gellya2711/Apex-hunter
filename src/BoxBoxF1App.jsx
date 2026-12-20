@@ -1530,7 +1530,7 @@ export default function App() {
   const [compareA, setCompareA] = useState('ANT');
   const [compareB, setCompareB] = useState('NOR');
   const [pickemWinner, setPickemWinner] = useState('ANT');
-  const [pickemPole, setPickemPole] = useState('RUS');
+  const [pickemPole, setPickemPole] = useState('rus');
   const [bingoChecked, setBingoChecked] = useState([0, 2]);
   const [activeWidgetIdx, setActiveWidgetIdx] = useState(0);
   const [widgetTopMode, setWidgetTopMode] = useState('drivers');
@@ -1695,7 +1695,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                     if (slide.kind === 'driver') {
                       const d = slide.item;
                       const teamId = getDriverTeamId(d);
-                      const accent = TEAM_COLORS[getDriverTeamId(d)] || '#10b981';
+                      accent={TEAM_COLORS[getDriverTeamId(selectedDriver)] || '#10b981'}
                       const rank =
                         driverStandings.findIndex((x) => x.id === d.id) + 1;
                       return (
@@ -2147,13 +2147,13 @@ const [favTeamId, setFavTeamId] = useState(() => {
                     >
                       <DriverPortraitVisual
                         driver={d}
-                        accent={TEAM_COLORS[d.teamId] || '#10b981'}
+                        accent={TEAM_COLORS[getDriverTeamId(selectedDriver)] || '#10b981'}
                         compact
                       />
                       <div className="min-w-0">
                         <div className="text-xs font-black truncate">{d.name}</div>
                         <div className="text-[11px] text-emerald-400 font-bold">
-                          {SEASON_POINTS[d.id] || 0} ПТС
+                          {SEASON_POINTS_BY_ID[d.id] ?? d.points ?? 0} ПТС
                         </div>
                       </div>
                     </div>
@@ -2164,8 +2164,8 @@ const [favTeamId, setFavTeamId] = useState(() => {
                   {[
                     {
                       lbl: 'Очки сезона',
-                      a: SEASON_POINTS[driverA.id] || 0,
-                      b: SEASON_POINTS[driverB.id] || 0,
+                      a: SEASON_POINTS_BY_ID[driverA.id] ?? driverA.points ?? 0,
+b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
                     },
                     { lbl: 'Победы (карьера)', a: driverA.wins, b: driverB.wins },
                     { lbl: 'Подиумы (карьера)', a: driverA.podiums, b: driverB.podiums },
@@ -2228,15 +2228,15 @@ const [favTeamId, setFavTeamId] = useState(() => {
                     <div className="text-[10px] uppercase font-black text-sky-400">
                       Weekend Schedule
                     </div>
-                    {['FP1 · Пт 15:30', 'Quali · Сб 17:00', 'Race · Вс 16:00'].map(
-                      (s) => (
-                        <div
-                          key={s}
-                          className="px-3 py-2 rounded-xl bg-zinc-900 text-xs font-bold"
-                        >
-                          {s}
-                        </div>
-                      )
+                    {(nextTrack.schedule || []).map((s) => (
+  <div
+    key={s.session}
+    className="px-3 py-2 rounded-xl bg-zinc-900 text-xs font-bold flex items-center justify-between"
+  >
+    <span>{s.session}</span>
+    <span className="text-zinc-400">{s.time}</span>
+  </div>
+))}
                     )}
                   </div>
                 )}
@@ -2288,7 +2288,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                             {widgetTopMode === 'drivers' ? (
                               <DriverPortraitVisual
                                 driver={row}
-                                accent={TEAM_COLORS[getDriverTeamId(d)] || '#10b981'}
+                                accent={TEAM_COLORS[getDriverTeamId(row)] || '#10b981'}
                                 compact
                               />
                             ) : (
@@ -2320,7 +2320,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                           {driverA.name} #{driverA.number}
                         </div>
                         <div className="text-xs text-zinc-400">
-                          {SEASON_POINTS[driverA.id] || 0} ПТС · {driverA.wins} побед
+                          {SEASON_POINTS_BY_ID[driverA.id] ?? driverA.points ?? 0} ПТС · {driverA.wins} побед
                         </div>
                       </div>
                       <DriverPortraitVisual
@@ -2561,7 +2561,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                   <div className="rounded-2xl bg-zinc-900 p-3">
                     <div className="text-zinc-400">Очки</div>
                     <div className="text-xl font-black text-emerald-400">
-                      {SEASON_POINTS[selectedDriver.id] || 0}
+                      {SEASON_POINTS_BY_ID[selectedDriver.id] ?? selectedDriver.points ?? 0}
                     </div>
                   </div>
                   <div className="rounded-2xl bg-zinc-900 p-3">
@@ -2635,7 +2635,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                 <div className="flex items-center gap-3">
                   <TeamCarVisual
                     team={selectedTeam}
-                    accent={TEAM_COLORS[selectedTeam.id] || '#00d2be'}
+                    accent={TEAM_COLORS[getDriverTeamId(selectedDriver)] || '#10b981'}
                     compact
                   />
                   <div>
@@ -2754,7 +2754,17 @@ const [favTeamId, setFavTeamId] = useState(() => {
                     const next = prev.includes(d.id)
                       ? prev.filter((x) => x !== d.id)
                       : [...prev.slice(-2), d.id];
-                    localStorage.setItem('apex_fav_drivers', JSON.stringify(next));
+                    useEffect(() => {
+  try {
+    localStorage.setItem('apex_fav_drivers', JSON.stringify(favDriverIds));
+  } catch {}
+}, [favDriverIds]);
+
+useEffect(() => {
+  try {
+    localStorage.setItem('apex_fav_team', favTeamId);
+  } catch {}
+}, [favTeamId]);
                     return next;
                   });
                 }}
@@ -2786,7 +2796,17 @@ const [favTeamId, setFavTeamId] = useState(() => {
                 type="button"
                 onClick={() => {
                   setFavTeamId(t.id);
-                  localStorage.setItem('apex_fav_team', t.id);
+                  useEffect(() => {
+  try {
+    localStorage.setItem('apex_fav_drivers', JSON.stringify(favDriverIds));
+  } catch {}
+}, [favDriverIds]);
+
+useEffect(() => {
+  try {
+    localStorage.setItem('apex_fav_team', favTeamId);
+  } catch {}
+}, [favTeamId]);
                 }}
                 className={`p-2.5 rounded-2xl border text-left text-xs font-bold ${
                   active
