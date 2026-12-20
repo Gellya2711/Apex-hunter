@@ -1560,7 +1560,7 @@ const [careerData, setCareerData] = useState(null);
 useEffect(() => {
   let cancelled = false;
 
-  fetch(resolvePublicAsset('data/season2026.json'), { cache: 'no-store' })
+  fetch(`${import.meta.env.BASE_URL}data/season2026.json`, { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (!cancelled && data) setSeasonData(data);
