@@ -1556,20 +1556,30 @@ export default function App() {
   const nextTrack = upcomingTracks[0] || TRACKS[0];
 
   const driverStandings = useMemo(
-    () =>
-      [...DRIVERS]
-        .map((d) => ({ ...d, points: SEASON_POINTS_BY_ID[d.id] ?? d.points ?? 0 }))
-        .sort((a, b) => b.points - a.points),
-    []
-  );
+  () =>
+    [...DRIVERS]
+      .map((d) => ({
+        ...d,
+        points:
+          seasonData?.driverPoints?.[d.id] ??
+          SEASON_POINTS_BY_ID[d.id] ??
+          d.points ??
+          0,
+      }))
+      .sort((a, b) => b.points - a.points),
+  [seasonData]
+);
 
-  const teamStandings = useMemo(
-    () =>
-      [...TEAMS]
-        .map((t) => ({ ...t, points: TEAM_POINTS[t.id] || 0 }))
-        .sort((a, b) => b.points - a.points),
-    []
-  );
+const teamStandings = useMemo(
+  () =>
+    [...TEAMS]
+      .map((t) => ({
+        ...t,
+        points: seasonData?.teamPoints?.[t.id] ?? TEAM_POINTS[t.id] ?? 0,
+      }))
+      .sort((a, b) => b.points - a.points),
+  [seasonData]
+);
 const [favPickerOpen, setFavPickerOpen] = useState(false);
 const [favDriverIds, setFavDriverIds] = useState(() => {
   try {
@@ -1586,6 +1596,31 @@ const [favTeamId, setFavTeamId] = useState(() => {
     return TEAMS[0]?.id || 'mercedes';
   }
 });
+  const [seasonData, setSeasonData] = useState(null);
+
+useEffect(() => {
+  let cancelled = false;
+  fetch('/data/season2026.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!cancelled && data) setSeasonData(data);
+    })
+    .catch(() => {});
+  return () => {
+    cancelled = true;
+  };
+}, []);
+  useEffect(() => {
+  try {
+    localStorage.setItem('apex_fav_drivers', JSON.stringify(favDriverIds));
+  } catch {}
+}, [favDriverIds]);
+
+useEffect(() => {
+  try {
+    localStorage.setItem('apex_fav_team', favTeamId);
+  } catch {}
+}, [favTeamId]);
   const favoriteSlides = useMemo(() => {
     const pickedDrivers = (favDriverIds || [])
       .map((id) => DRIVERS.find((d) => d.id === id))
@@ -1695,7 +1730,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                     if (slide.kind === 'driver') {
                       const d = slide.item;
                       const teamId = getDriverTeamId(d);
-                      accent={TEAM_COLORS[getDriverTeamId(selectedDriver)] || '#10b981'}
+                      accent={TEAM_COLORS[getDriverTeamId(d)] || '#10b981'}
                       const rank =
                         driverStandings.findIndex((x) => x.id === d.id) + 1;
                       return (
@@ -2147,7 +2182,7 @@ const [favTeamId, setFavTeamId] = useState(() => {
                     >
                       <DriverPortraitVisual
                         driver={d}
-                        accent={TEAM_COLORS[getDriverTeamId(selectedDriver)] || '#10b981'}
+                        accent={TEAM_COLORS[getDriverTeamId(d)] || '#10b981'}
                         compact
                       />
                       <div className="min-w-0">
@@ -2237,7 +2272,7 @@ b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
     <span className="text-zinc-400">{s.time}</span>
   </div>
 ))}
-                    )}
+                    
                   </div>
                 )}
 
@@ -2635,7 +2670,7 @@ b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
                 <div className="flex items-center gap-3">
                   <TeamCarVisual
                     team={selectedTeam}
-                    accent={TEAM_COLORS[getDriverTeamId(selectedDriver)] || '#10b981'}
+                    accent={TEAM_COLORS[selectedTeam.id] || '#00d2be'}
                     compact
                   />
                   <div>
@@ -2754,17 +2789,7 @@ b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
                     const next = prev.includes(d.id)
                       ? prev.filter((x) => x !== d.id)
                       : [...prev.slice(-2), d.id];
-                    useEffect(() => {
-  try {
-    localStorage.setItem('apex_fav_drivers', JSON.stringify(favDriverIds));
-  } catch {}
-}, [favDriverIds]);
-
-useEffect(() => {
-  try {
-    localStorage.setItem('apex_fav_team', favTeamId);
-  } catch {}
-}, [favTeamId]);
+                    
                     return next;
                   });
                 }}
