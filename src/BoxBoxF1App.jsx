@@ -1752,7 +1752,7 @@ useEffect(() => {
                             </div>
                             <div className="text-xl font-black truncate">{d.name}</div>
                             <div className="text-xs text-white/75">
-                              {d.flag} #{d.number} · {SEASON_POINTS_BY_ID[d.id] ?? d.points ?? 0} ПТС
+                              {d.flag} #{d.number} · {driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0} ПТС
                             </div>
                           </div>
                           <DriverAvatar driver={{ ...d, color: accent }} size={96} />
@@ -1783,7 +1783,7 @@ useEffect(() => {
                           </div>
                           <div className="text-xl font-black truncate">{tm.name}</div>
                           <div className="text-xs text-white/75">
-                            {tm.drivers} · {TEAM_POINTS[tm.id] || 0} ПТС
+                            {tm.drivers} · {teamStandings.find((x) => x.id === t.id)?.points ?? 0} ПТС
                           </div>
                         </div>
                         <TeamCarVisual team={tm} accent={accent} />
@@ -2188,7 +2188,7 @@ useEffect(() => {
                       <div className="min-w-0">
                         <div className="text-xs font-black truncate">{d.name}</div>
                         <div className="text-[11px] text-emerald-400 font-bold">
-                          {SEASON_POINTS_BY_ID[d.id] ?? d.points ?? 0} ПТС
+                          {driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0} ПТС
                         </div>
                       </div>
                     </div>
@@ -2199,8 +2199,8 @@ useEffect(() => {
                   {[
                     {
                       lbl: 'Очки сезона',
-                      a: SEASON_POINTS_BY_ID[driverA.id] ?? driverA.points ?? 0,
-b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
+                      a: driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0,
+b: driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0,
                     },
                     { lbl: 'Победы (карьера)', a: driverA.wins, b: driverB.wins },
                     { lbl: 'Подиумы (карьера)', a: driverA.podiums, b: driverB.podiums },
@@ -2355,7 +2355,7 @@ b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
                           {driverA.name} #{driverA.number}
                         </div>
                         <div className="text-xs text-zinc-400">
-                          {SEASON_POINTS_BY_ID[driverA.id] ?? driverA.points ?? 0} ПТС · {driverA.wins} побед
+                          {driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0} ПТС · {driverA.wins} побед
                         </div>
                       </div>
                       <DriverPortraitVisual
@@ -2373,7 +2373,7 @@ b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
                           {TEAMS[0].name} · {TEAMS[0].chassis}
                         </div>
                         <div className="text-xs text-zinc-400">
-                          {TEAM_POINTS[TEAMS[0].id] || 0} ПТС · {TEAMS[0].drivers}
+                          {teamStandings.find((x) => x.id === t.id)?.points ?? 0} ПТС · {TEAMS[0].drivers}
                         </div>
                       </div>
                       <TeamCarVisual
@@ -2596,7 +2596,7 @@ b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
                   <div className="rounded-2xl bg-zinc-900 p-3">
                     <div className="text-zinc-400">Очки</div>
                     <div className="text-xl font-black text-emerald-400">
-                      {SEASON_POINTS_BY_ID[selectedDriver.id] ?? selectedDriver.points ?? 0}
+                      {driverStandings.find((x) => x.id === d.id)?.points ?? d.points ?? 0}
                     </div>
                   </div>
                   <div className="rounded-2xl bg-zinc-900 p-3">
@@ -2719,7 +2719,7 @@ b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
                   <div className="text-zinc-400">Очки</div>
                   <div className="text-xl font-black text-emerald-400">
                     {teamModalScope === 'season'
-                      ? TEAM_POINTS[selectedTeam.id] || 0
+                      ? teamStandings.find((x) => x.id === t.id)?.points ?? 0
                       : selectedTeam.careerPoints}
                   </div>
                 </div>
@@ -2821,18 +2821,7 @@ b: SEASON_POINTS_BY_ID[driverB.id] ?? driverB.points ?? 0,
                 type="button"
                 onClick={() => {
                   setFavTeamId(t.id);
-                  useEffect(() => {
-  try {
-    localStorage.setItem('apex_fav_drivers', JSON.stringify(favDriverIds));
-  } catch {}
-}, [favDriverIds]);
-
-useEffect(() => {
-  try {
-    localStorage.setItem('apex_fav_team', favTeamId);
-  } catch {}
-}, [favTeamId]);
-                }}
+                  onClick={() => setFavTeamId(t.id)}
                 className={`p-2.5 rounded-2xl border text-left text-xs font-bold ${
                   active
                     ? 'border-emerald-400/70 bg-emerald-500/15 text-white'
