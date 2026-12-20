@@ -147,13 +147,13 @@
       "debut": "2019 Australian Grand Prix"
     },
     "HUL": {
-      "careerGPs": null,
-      "careerPoints": null,
-      "wins": null,
-      "podiums": null,
-      "poles": null,
+      "careerGPs": 277,
+      "careerPoints": 626,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 1,
       "country": "Germany",
-      "debut": "—"
+      "debut": "2010 Bahrain Grand Prix"
     },
     "BOR": {
       "careerGPs": 47,
