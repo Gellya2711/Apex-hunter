@@ -1730,7 +1730,7 @@ useEffect(() => {
                     if (slide.kind === 'driver') {
                       const d = slide.item;
                       const teamId = getDriverTeamId(d);
-                      accent={TEAM_COLORS[getDriverTeamId(d)] || '#10b981'}
+                      const accent = TEAM_COLORS[getDriverTeamId(d)] || '#10b981';
                       const rank =
                         driverStandings.findIndex((x) => x.id === d.id) + 1;
                       return (
