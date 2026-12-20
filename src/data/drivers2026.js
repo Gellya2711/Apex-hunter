@@ -47,7 +47,7 @@ export const DRIVERS_2026 = [
   { id: 'BEA', code: 'BEA', name: 'Oliver Bearman', number: 87, team: 'Haas', flag: '🇬🇧', color: '#B6BABD', points: 21 },
   { id: 'PER', code: 'PER', name: 'Sergio Perez', number: 11, team: 'Cadillac', flag: '🇲🇽', color: '#C0C0C0', points: 15 },
   { id: 'BOT', code: 'BOT', name: 'Valtteri Bottas', number: 77, team: 'Cadillac', flag: '🇫🇮', color: '#C0C0C0', points: 12 },
-].
+]
   .map((driver) => {
   const key = String(driver.code || driver.id || '').toUpperCase();
   return {
