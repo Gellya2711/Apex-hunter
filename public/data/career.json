@@ -1,0 +1,28 @@
+{
+  "updatedAt": "2026-12-20",
+  "source": "jolpica-f1 / manual-export",
+  "drivers": {
+    "ANT": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Italy", "debut": "—" },
+    "RUS": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
+    "NOR": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
+    "PIA": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Australia", "debut": "—" },
+    "LEC": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Monaco", "debut": "2019 Australian GP" },
+    "HAM": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
+    "VER": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Netherlands", "debut": "—" },
+    "HAD": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "France", "debut": "—" },
+    "LAW": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "New Zealand", "debut": "—" },
+    "LIN": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
+    "GAS": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "France", "debut": "—" },
+    "COL": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Argentina", "debut": "—" },
+    "ALO": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Spain", "debut": "—" },
+    "STR": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Canada", "debut": "—" },
+    "SAI": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Spain", "debut": "—" },
+    "ALB": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Thailand", "debut": "—" },
+    "HUL": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Germany", "debut": "—" },
+    "BOR": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Brazil", "debut": "—" },
+    "OCO": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "France", "debut": "—" },
+    "BEA": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "United Kingdom", "debut": "—" },
+    "PER": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Mexico", "debut": "—" },
+    "BOT": { "careerGPs": null, "careerPoints": null, "wins": null, "podiums": null, "poles": null, "country": "Finland", "debut": "—" }
+  }
+}
