@@ -52,6 +52,147 @@ async function fetchJson(url) {
   }
   return res.json();
 }
+async function fetchAllPages(baseUrl, pageSize = 100) {
+  const items = [];
+  let offset = 0;
+
+  while (true) {
+    const sep = baseUrl.includes('?') ? '&' : '?';
+    const data = await fetchJson(`${baseUrl}${sep}limit=${pageSize}&offset=${offset}`);
+    const mrData = data?.MRData ?? {};
+    const total = Number(mrData.total ?? 0);
+
+    const raceTableRaces = mrData?.RaceTable?.Races;
+    const standingsLists = mrData?.StandingsTable?.StandingsLists;
+
+    if (Array.isArray(raceTableRaces)) {
+      items.push(...raceTableRaces);
+      offset += raceTableRaces.length;
+      if (raceTableRaces.length === 0 || offset >= total) break;
+    } else if (Array.isArray(standingsLists)) {
+      items.push(...standingsLists);
+      offset += standingsLists.length;
+      if (standingsLists.length === 0 || offset >= total) break;
+    } else {
+      break;
+    }
+  }
+
+  return items;
+}
+
+function buildCareerMapFromRaces(races, mode) {
+  // mode: 'results' | 'qualifying'
+  const byCode = new Map();
+
+  for (const race of races) {
+    const entries = mode === 'qualifying' ? race?.QualifyingResults : race?.Results;
+    if (!Array.isArray(entries)) continue;
+
+    for (const r of entries) {
+      const apiId = String(r?.Driver?.driverId || '').toLowerCase();
+      const apiCode = String(r?.Driver?.code || '').toUpperCase();
+      const code = DRIVER_CODE_MAP[apiCode]
+        ? apiCode
+        : Object.entries(DRIVER_CODE_MAP).find(([, id]) => id === apiId)?.[0];
+      if (!code) continue;
+
+      const cur = byCode.get(code) ?? {
+        careerGPs: 0,
+        careerPoints: 0,
+        wins: 0,
+        podiums: 0,
+        poles: 0,
+        nationality: r?.Driver?.nationality || null,
+        firstSeason: race?.season || null,
+        firstRaceName: race?.raceName || null,
+      };
+
+      const pos = Number(r?.position);
+      if (mode === 'results') {
+        cur.careerGPs += 1;
+        const pts = Number(r?.points);
+        if (Number.isFinite(pts)) cur.careerPoints += pts;
+        if (pos === 1) cur.wins += 1;
+        if (pos >= 1 && pos <= 3) cur.podiums += 1;
+      } else if (mode === 'qualifying' && pos === 1) {
+        cur.poles += 1;
+      }
+
+      if (race?.season && (!cur.firstSeason || String(race.season) < String(cur.firstSeason))) {
+        cur.firstSeason = race.season;
+        cur.firstRaceName = race.raceName || cur.firstRaceName;
+      }
+
+      byCode.set(code, cur);
+    }
+  }
+
+  return byCode;
+}
+
+async function updateCareerData(existingCareer, nowDate) {
+  const prevDrivers = existingCareer?.drivers ?? {};
+  const nextDrivers = { ...prevDrivers };
+
+  const codes = Object.keys(DRIVER_CODE_MAP);
+
+  // Тянем результаты и поулы по каждому пилоту из справочника (если API не отвечает по конкретному — не падаем)
+  for (const code of codes) {
+    const driverId = DRIVER_CODE_MAP[code];
+    const prev = prevDrivers[code] ?? {};
+
+    let resultsRaces = [];
+    let qualiRaces = [];
+    try {
+      resultsRaces = await fetchAllPages(
+        `https://api.jolpi.ca/ergast/f1/drivers/${driverId}/results.json`,
+        100
+      );
+      qualiRaces = await fetchAllPages(
+        `https://api.jolpi.ca/ergast/f1/drivers/${driverId}/qualifying.json`,
+        100
+      );
+    } catch {
+      // Оставляем прошлые данные, если по пилоту ошибка API
+      nextDrivers[code] = {
+        careerGPs: prev.careerGPs ?? null,
+        careerPoints: prev.careerPoints ?? null,
+        wins: prev.wins ?? null,
+        podiums: prev.podiums ?? null,
+        poles: prev.poles ?? null,
+        country: prev.country ?? '—',
+        debut: prev.debut ?? '—',
+      };
+      continue;
+    }
+
+    const resAgg = buildCareerMapFromRaces(resultsRaces, 'results').get(code);
+    const qualAgg = buildCareerMapFromRaces(qualiRaces, 'qualifying').get(code);
+
+    const debutAuto =
+      resAgg?.firstSeason && resAgg?.firstRaceName
+        ? `${resAgg.firstSeason} ${resAgg.firstRaceName}`
+        : null;
+
+    nextDrivers[code] = {
+      careerGPs: resAgg?.careerGPs ?? prev.careerGPs ?? null,
+      careerPoints: resAgg?.careerPoints ?? prev.careerPoints ?? null,
+      wins: resAgg?.wins ?? prev.wins ?? null,
+      podiums: resAgg?.podiums ?? prev.podiums ?? null,
+      poles: qualAgg?.poles ?? prev.poles ?? null,
+      country: prev.country || resAgg?.nationality || '—',
+      debut: prev.debut && prev.debut !== '—' ? prev.debut : debutAuto ?? '—',
+    };
+  }
+
+  return {
+    ...existingCareer,
+    updatedAt: nowDate,
+    source: 'jolpi.ca/ergast/f1 (career auto)',
+    drivers: nextDrivers,
+  };
+}
 
 async function readJsonSafe(filePath, fallback) {
   try {
