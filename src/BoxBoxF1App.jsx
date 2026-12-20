@@ -1594,7 +1594,7 @@ const teamStandings = useMemo(
     [...TEAMS]
       .map((t) => ({
         ...t,
-        points: seasonData?.teamPoints?.[t.id] ?? TEAM_POINTS[t.id] ?? 0,
+        teamStandings.find((x) => x.id === selectedTeam.id)?.points ?? 0,
       }))
       .sort((a, b) => b.points - a.points),
   [seasonData]
@@ -2087,7 +2087,7 @@ const raw = careerData?.drivers?.[key] ?? careerData?.drivers?.[selectedDriver.i
                     </thead>
                     <tbody>
                       {driverStandings.map((d) => {
-                        const row = MATRIX_POSITIONS_BY_ID[d.id] || [11, 12, 13, 14, 15, 16];
+                        const row = MATRIX_POSITIONS_BY_ID[String(d.code || d.id || '').toUpperCase()] || [11, 12, 13, 14, 15, 16];
                         return (
                           <tr key={d.id} className="border-b border-zinc-900/80">
                             <td className="py-2 pr-3 font-bold sticky left-0 bg-zinc-950 whitespace-nowrap">
@@ -2625,7 +2625,7 @@ b: driverStandings.find((x) => x.id === driverB.id)?.points ?? driverB.points ??
                   </div>
                   <div className="rounded-2xl bg-zinc-900 p-3">
                     <div className="text-zinc-400">Победы (карьера)</div>
-                    <div className="text-xl font-black">{selectedDriver.wins}</div>
+                    <div className="text-xl font-black">{careerStats?.wins ?? selectedDriver.wins ?? '—'}</div>
                   </div>
                   <div className="rounded-2xl bg-zinc-900 p-3">
                     <div className="text-zinc-400">Сходы (DNF)</div>
