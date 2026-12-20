@@ -1554,7 +1554,7 @@ export default function App() {
   const pastTracks = useMemo(() => TRACKS.filter((t) => t.completed), []);
   const nextTrack = upcomingTracks[0] || TRACKS[0];
   const [seasonData, setSeasonData] = useState(null);
-const [careerData, setCareerData] = useState(null);
+  const [careerData, setCareerData] = useState(null);
 
 useEffect(() => {
   let cancelled = false;
@@ -1578,18 +1578,6 @@ useEffect(() => {
   };
 }, []);
 const careerStats = useMemo(() => {
-  if (!selectedDriver) return null;
-  const raw = careerData?.drivers?.[selectedDriver.id] ?? {};
-  return {
-    gps: raw.careerGPs ?? raw.gps ?? raw.starts ?? selectedDriver.careerGPs ?? null,
-    points: raw.careerPoints ?? raw.points ?? selectedDriver.careerPoints ?? null,
-    podiums: raw.podiums ?? selectedDriver.podiums ?? null,
-    poles: raw.poles ?? selectedDriver.poles ?? null,
-    wins: raw.wins ?? selectedDriver.wins ?? null,
-    country: raw.country ?? selectedDriver.country ?? '—',
-    debut: raw.debut ?? selectedDriver.debut ?? '—',
-  };
-}, [careerData, selectedDriver]);
 const driverStandings = useMemo(
   () =>
     [...DRIVERS]
@@ -1669,7 +1657,19 @@ useEffect(() => {
     () => TEAMS.find((t) => t.id === selectedTeamId) || null,
     [selectedTeamId]
   );
-
+const careerStats = useMemo(() => {
+  if (!selectedDriver) return null;
+  const raw = careerData?.drivers?.[selectedDriver.id] ?? {};
+  return {
+    gps: raw.careerGPs ?? raw.gps ?? raw.starts ?? selectedDriver.careerGPs ?? null,
+    points: raw.careerPoints ?? raw.points ?? selectedDriver.careerPoints ?? null,
+    podiums: raw.podiums ?? selectedDriver.podiums ?? null,
+    poles: raw.poles ?? selectedDriver.poles ?? null,
+    wins: raw.wins ?? selectedDriver.wins ?? null,
+    country: raw.country ?? selectedDriver.country ?? '—',
+    debut: raw.debut ?? selectedDriver.debut ?? '—',
+  };
+}, [careerData, selectedDriver]);
   const driverA = DRIVERS.find((d) => d.id === compareA) || DRIVERS[0];
   const driverB = DRIVERS.find((d) => d.id === compareB) || DRIVERS[1];
 
