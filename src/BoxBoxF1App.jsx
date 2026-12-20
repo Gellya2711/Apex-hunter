@@ -1536,6 +1536,16 @@ export default function App() {
   const [widgetTopMode, setWidgetTopMode] = useState('drivers');
   const [themeMode, setThemeMode] = useState('neon');
   const [secondsLeft, setSecondsLeft] = useState(2 * 86400 + 5 * 3600 + 34 * 60 + 19);
+  const rawCareer = careerData?.drivers?.[selectedDriver.id] ?? {};
+const careerStats = {
+  gps: rawCareer.careerGPs ?? rawCareer.gps ?? rawCareer.starts ?? null,
+  points: rawCareer.careerPoints ?? rawCareer.points ?? null,
+  podiums: rawCareer.podiums ?? null,
+  poles: rawCareer.poles ?? null,
+  wins: rawCareer.wins ?? null,
+  country: rawCareer.country ?? selectedDriver.country ?? '—',
+  debut: rawCareer.debut ?? selectedDriver.debut ?? '—',
+};
 
   const carouselRef = useRef(null);
 
